@@ -1,0 +1,36 @@
+@model IEnumerable<maryemasma.Models.Cinema.Table>
+
+@{
+    ViewData["Title"] = "SearchBy2";
+}
+
+<h1>Search By Genre and Title</h1>
+
+@using (Html.BeginForm("SearchBy2", "Tables", FormMethod.Get))
+{
+    <p>
+        Genre: @Html.DropDownList("genre", (SelectList)ViewData["Genres"], ViewData["SelectedGenre"] as string, new { @class = "form-control", style = "width:200px; display:inline-block;" })
+        Title: @Html.TextBox("title", ViewData["TitleFilter"] as string, new { @class = "form-control", style = "width:200px; display:inline-block; margin-left:10px;" })
+        <input type="submit" value="Find" class="btn btn-primary" style="margin-left:10px;" />
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Producer</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Genre</td>
+            <td>@item.Producer?.Name</td>
+        </tr>
+    }
+    </tbody>
+</table>

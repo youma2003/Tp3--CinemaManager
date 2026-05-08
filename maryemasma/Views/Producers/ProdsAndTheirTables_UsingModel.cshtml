@@ -1,0 +1,29 @@
+@model IEnumerable<maryemasma.Models.Cinema.ProdTable>
+
+@{
+    ViewData["Title"] = "ProdsAndTheirTables_UsingModel";
+}
+
+<h1>Producers And Their Tables (Using ViewModel)</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producer</th>
+            <th>Nationality</th>
+            <th>Title</th>
+            <th>Genre</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ProducerName</td>
+            <td>@item.ProducerNationality</td>
+            <td>@item.Title</td>
+            <td>@item.Genre</td>
+        </tr>
+    }
+    </tbody>
+</table>

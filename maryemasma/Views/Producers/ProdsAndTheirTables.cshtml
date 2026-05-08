@@ -1,0 +1,36 @@
+﻿@model IEnumerable<maryemasma.Models.Cinema.Producer>
+
+
+@{
+    ViewData["Title"] = "ProdsAndTheirTables";
+}
+
+<h1>ProdsAndTheirTables</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producer Name</th>
+            <th>Tables</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var producer in Model)
+        {
+            <tr>
+                <td>@producer.Name</td>
+                <td>
+                    @foreach (var table in producer.Tables)
+                    {
+                        <div>
+                            @table.Title - @table.Genre
+                        </div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
